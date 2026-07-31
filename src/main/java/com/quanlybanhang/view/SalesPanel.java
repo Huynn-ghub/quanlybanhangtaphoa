@@ -44,6 +44,7 @@ public class SalesPanel extends JPanel {
     private JTextField txtDiscount;
     private JLabel lblFinalAmount;
     private JComboBox<String> cbPaymentMethod;
+    private JButton btnShowQR;
     private JTextField txtNotes;
     
     // POS Actions
@@ -213,9 +214,17 @@ public class SalesPanel extends JPanel {
         // Phương thức thanh toán
         gbc.gridx = 0; gbc.gridy = 9;
         rightPanel.add(new JLabel("Thanh toán:"), gbc);
+
+        JPanel payMethodPanel = new JPanel(new BorderLayout(5, 0));
         cbPaymentMethod = new JComboBox<>(new String[]{"CASH (Tiền mặt)", "TRANSFER (Chuyển khoản / QR)"});
+        btnShowQR = new JButton("📱 QR");
+        btnShowQR.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btnShowQR.setToolTipText("Mở mã VietQR cho đơn hàng hiện tại");
+        payMethodPanel.add(cbPaymentMethod, BorderLayout.CENTER);
+        payMethodPanel.add(btnShowQR, BorderLayout.EAST);
+
         gbc.gridx = 1;
-        rightPanel.add(cbPaymentMethod, gbc);
+        rightPanel.add(payMethodPanel, gbc);
 
         // Ghi chú hóa đơn
         gbc.gridx = 0; gbc.gridy = 10;
@@ -415,4 +424,5 @@ public class SalesPanel extends JPanel {
     public void addPayListener(ActionListener l) { btnPay.addActionListener(l); }
     public void addCancelInvoiceListener(ActionListener l) { btnCancelInvoice.addActionListener(l); }
     public void addCartTableMouseListener(MouseAdapter adapter) { tblCart.addMouseListener(adapter); }
+    public void addShowQRListener(ActionListener l) { btnShowQR.addActionListener(l); }
 }

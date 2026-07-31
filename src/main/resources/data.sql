@@ -1,66 +1,72 @@
--- Sample data for QuanLyBanHang (PostgreSQL)
+-- Dữ liệu mẫu thực tế cho Cửa hàng Bách hóa - Tạp hóa (PostgreSQL)
 
--- Xóa dữ liệu cũ nếu có (theo thứ tự phụ thuộc)
+-- Xóa dữ liệu cũ nếu có
 TRUNCATE import_receipt_details, import_receipts, order_details, orders, products, categories, suppliers, customers, users RESTART IDENTITY;
 
--- 1. Thêm Nhân viên (Mật khẩu mặc định của tất cả là '123456', được hash bằng BCrypt)
--- Hash: $2a$10$w8.d8vHwR4lT7D/BfX/y.O95M8tP1p3XfP0R372bXvNpeY1xZ6q3e
+-- 1. Nhân viên hệ thống (Mật khẩu mặc định của tất cả là '123456', được hash bằng BCrypt)
+-- Hash: $2a$10$lDZ4qErVvUbRo1MXp.hugOtEi21B5wzRkSXtVp8UjQD3XRD.xfwJy
 INSERT INTO users (username, password, full_name, email, phone, role, status) VALUES
-('nv01', '$2a$10$w8.d8vHwR4lT7D/BfX/y.O95M8tP1p3XfP0R372bXvNpeY1xZ6q3e', 'Trần Thị Thu Ngân', 'nv01@qlbh.com', '0912345678', 'EMPLOYEE', TRUE),
-('nv02', '$2a$10$w8.d8vHwR4lT7D/BfX/y.O95M8tP1p3XfP0R372bXvNpeY1xZ6q3e', 'Lê Văn Bán Hàng', 'nv02@qlbh.com', '0922334455', 'EMPLOYEE', TRUE);
+('nv01', '$2a$10$lDZ4qErVvUbRo1MXp.hugOtEi21B5wzRkSXtVp8UjQD3XRD.xfwJy', 'Trần Thị Thu Ngân', 'ngantran@taphoa.com', '0912345678', 'EMPLOYEE', TRUE),
+('nv02', '$2a$10$lDZ4qErVvUbRo1MXp.hugOtEi21B5wzRkSXtVp8UjQD3XRD.xfwJy', 'Lê Văn Bán Hàng', 'banhang@taphoa.com', '0922334455', 'EMPLOYEE', TRUE);
 
--- 2. Thêm Nhóm sản phẩm
+-- 2. Nhóm sản phẩm Tạp hóa
 INSERT INTO categories (name, description) VALUES
-('Điện thoại & Máy tính bảng', 'Các dòng điện thoại thông minh, máy tính bảng mới nhất'),
-('Laptop & Phụ kiện', 'Máy tính xách tay và chuột, bàn phím, tai nghe'),
-('Thiết bị âm thanh', 'Tai nghe bluetooth, loa di động, loa soundbar'),
-('Thiết bị đeo thông minh', 'Đồng hồ thông minh, vòng đeo tay sức khỏe');
+('Mì tôm & Đồ ăn nhanh', 'Các loại mì ăn liền, phở gói, cháo ăn liền, xúc xích'),
+('Nước giải khát & Sữa', 'Nước ngọt, nước tăng lực, sữa tươi, sữa chua, bia, nước khoáng'),
+('Bánh kẹo & Đồ ăn vặt', 'Bánh ChocoPie, snack, kẹo các loại, hạt cắn'),
+('Gia vị & Đồ khô', 'Dầu ăn, nước mắm, hạt nêm, đường, muối, mì chính'),
+('Hóa mỹ phẩm & Gia dụng', 'Nước rửa bát, bột giặt, dầu gội, giấy vệ sinh, bàn chải');
 
--- 3. Thêm Nhà cung cấp
+-- 3. Nhà cung cấp Bách hóa
 INSERT INTO suppliers (code, name, phone, email, address) VALUES
-('NCC001', 'Tổng kho Công nghệ Hùng Cường', '0243999888', 'contact@hungcuongtech.com', '123 Đường Láng, Đống Đa, Hà Nội'),
-('NCC002', 'Công ty Phân phối Số Dầu khí (PSD)', '0283822666', 'info@psd.com.vn', '35 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh'),
-('NCC003', 'Nhà phân phối linh kiện Digiworld', '0283929000', 'contact@digiworld.com.vn', '195 Nguyễn Thái Học, Quận 1, TP. Hồ Chí Minh');
+('NCC001', 'Đại lý Bách hóa Tổng hợp Phú Thái', '0243999888', 'contact@phuthai.com', '123 Đường Giải Phóng, Hà Nội'),
+('NCC002', 'Nhà phân phối Bánh kẹo & Nước giải khát Hương Sen', '0283822666', 'huongsen@distributor.com', '45 Nguyễn Văn Linh, TP. HCM'),
+('NCC003', 'Hàng tiêu dùng Unilever & P&G Việt Nam', '0283929000', 'orders@unilever.com.vn', 'KCN Tân Bình, TP. HCM');
 
--- 4. Thêm Sản phẩm
+-- 4. Sản phẩm Bách hóa - Tạp hóa
 INSERT INTO products (code, name, category_id, purchase_price, sale_price, stock_quantity, unit, image_path, status) VALUES
-('SP001', 'iPhone 15 Pro Max 256GB', 1, 26000000.00, 29990000.00, 15, 'Chiếc', '/images/iphone15.png', TRUE),
-('SP002', 'Samsung Galaxy S24 Ultra', 1, 24000000.00, 27490000.00, 12, 'Chiếc', '/images/s24u.png', TRUE),
-('SP003', 'iPad Pro M2 11-inch WiFi', 1, 18500000.00, 20990000.00, 8, 'Chiếc', '/images/ipadpro.png', TRUE),
-('SP004', 'MacBook Air M2 8GB 256GB', 2, 21000000.00, 23990000.00, 10, 'Chiếc', '/images/macbookair.png', TRUE),
-('SP005', 'Chuột Logitech MX Master 3S', 2, 1800000.00, 2290000.00, 30, 'Cái', '/images/mxmaster3s.png', TRUE),
-('SP006', 'Tai nghe Apple AirPods Pro 2', 3, 4500000.00, 5290000.00, 20, 'Hộp', '/images/airpodspro2.png', TRUE),
-('SP007', 'Loa Marshall Emberton II', 3, 3100000.00, 3790000.00, 15, 'Cái', '/images/emberton2.png', TRUE),
-('SP008', 'Apple Watch Series 9 GPS 41mm', 4, 8500000.00, 9490000.00, 14, 'Chiếc', '/images/aw9.png', TRUE);
+('SP001', 'Mì tôm Hảo Hảo tôm chua cay 75g', 1, 3800.00, 4500.00, 150, 'Gói', '/images/haohao.png', TRUE),
+('SP002', 'Thùng Mì Hảo Hảo tôm chua cay (30 gói)', 1, 112000.00, 130000.00, 20, 'Thùng', '/images/thunghaohao.png', TRUE),
+('SP003', 'Nước tăng lực Sting dâu 330ml', 2, 8000.00, 10000.00, 80, 'Chai', '/images/sting.png', TRUE),
+('SP004', 'Lốc Nước Sting dâu 330ml (6 chai)', 2, 46000.00, 58000.00, 15, 'Lốc', '/images/locsting.png', TRUE),
+('SP005', 'Sữa tươi Vinamilk có đường 180ml', 2, 7000.00, 8500.00, 100, 'Hộp', '/images/vinamilk.png', TRUE),
+('SP006', 'Lốc Sữa Vinamilk có đường 180ml (4 hộp)', 2, 27000.00, 33000.00, 25, 'Lốc', '/images/locvinamilk.png', TRUE),
+('SP007', 'Bánh ChocoPie Orion (Hộp 12 cái)', 3, 44000.00, 52000.00, 30, 'Hộp', '/images/chocopie.png', TRUE),
+('SP008', 'Kẹo Oishi hương ổi 160g', 3, 9500.00, 12000.00, 40, 'Gói', '/images/oishi.png', TRUE),
+('SP009', 'Dầu ăn Tường An Simply 1L', 4, 40000.00, 48000.00, 25, 'Chai', '/images/tuongan.png', TRUE),
+('SP010', 'Nước mắm Nam Ngư Đệ Nhị 900ml', 4, 22000.00, 28000.00, 35, 'Chai', '/images/namngu.png', TRUE),
+('SP011', 'Nước rửa bát Sunlight Chanh 750g', 5, 26000.00, 32000.00, 40, 'Chai', '/images/sunlight.png', TRUE),
+('SP012', 'Bột giặt OMA Matic Cửa trên 3kg', 5, 125000.00, 145000.00, 18, 'Túi', '/images/omo.png', TRUE);
 
--- 5. Thêm Khách hàng
+-- 5. Khách hàng xóm / Khách quen tạp hóa
 INSERT INTO customers (code, name, phone, email, address, loyalty_points) VALUES
-('KH001', 'Khách vãng lai', '0000000000', 'khachhang@qmbh.com', 'Tại quầy', 0),
-('KH002', 'Trần Minh Hoàng', '0966778899', 'hoangtm@gmail.com', '456 Lê Lợi, Quận Gò Vấp, TP. HCM', 120),
-('KH003', 'Phạm Thanh Thảo', '0977889900', 'thaopt@yahoo.com', '789 Trần Hưng Đạo, Quận 5, TP. HCM', 350),
-('KH004', 'Lê Anh Tuấn', '0988990011', 'tuanla@hotmail.com', '101 Hai Bà Trưng, Quận 3, TP. HCM', 50);
+('KH001', 'Khách vãng lai', '0000000000', 'khachhang@taphoa.com', 'Tại quầy', 0),
+('KH002', 'Chị Mai (Xóm 3)', '0966778899', 'chimai@gmail.com', 'Số 12 Xóm 3, Thôn Thượng', 120),
+('KH003', 'Bác Hùng (Tập thể A2)', '0977889900', 'bachung@yahoo.com', 'Phòng 204 Tập thể A2', 350),
+('KH004', 'Cô Lan (Đội 5)', '0988990011', 'colan@hotmail.com', 'Số 88 Đội 5', 50);
 
--- 6. Thêm một số Hóa đơn bán hàng mẫu
+-- 6. Hóa đơn bán hàng mẫu
 INSERT INTO orders (code, user_id, customer_id, order_date, total_amount, discount, final_amount, payment_method, notes) VALUES
-('HD001', 2, 2, '2026-06-01 10:15:00', 32280000.00, 100000.00, 32180000.00, 'TRANSFER', 'Khách chuyển khoản ngân hàng'),
-('HD002', 2, 3, '2026-06-02 14:30:00', 5290000.00, 0.00, 5290000.00, 'CASH', 'Khách trả tiền mặt'),
-('HD003', 3, 1, '2026-06-03 18:45:00', 2290000.00, 0.00, 2290000.00, 'CASH', 'Mua chuột lẻ');
+('HD001', 2, 2, '2026-06-01 10:15:00', 188000.00, 8000.00, 180000.00, 'TRANSFER', 'Chị Mai quét mã VietQR'),
+('HD002', 2, 3, '2026-06-02 14:30:00', 80000.00, 0.00, 80000.00, 'CASH', 'Bác Hùng đưa 100k tiền mặt'),
+('HD003', 1, 1, '2026-06-03 18:45:00', 27000.00, 0.00, 27000.00, 'CASH', 'Mua 6 gói mì Hảo Hảo');
 
 -- Chi tiết hóa đơn
 INSERT INTO order_details (order_id, product_id, quantity, price, total_price) VALUES
-(1, 1, 1, 29990000.00, 29990000.00), -- 1 iPhone 15 Pro Max
-(1, 5, 1, 2290000.00, 2290000.00),   -- 1 Chuột Logitech
-(2, 6, 1, 5290000.00, 5290000.00),   -- 1 Tai nghe AirPods Pro 2
-(3, 5, 1, 2290000.00, 2290000.00);   -- 1 Chuột Logitech
+(1, 2, 1, 130000.00, 130000.00), -- 1 Thùng Mì Hảo Hảo
+(1, 4, 1, 58000.00, 58000.00),   -- 1 Lốc Sting dâu
+(2, 9, 1, 48000.00, 48000.00),   -- 1 Chai Dầu ăn Simply
+(2, 11, 1, 32000.00, 32000.00),  -- 1 Chai Nước rửa bát Sunlight
+(3, 1, 6, 4500.00, 27000.00);    -- 6 Gói Mì Hảo Hảo
 
--- 7. Thêm Phiếu nhập kho mẫu
+-- 7. Phiếu nhập kho mẫu
 INSERT INTO import_receipts (code, user_id, supplier_id, import_date, total_amount) VALUES
-('PN001', 1, 1, '2026-05-25 08:00:00', 390000000.00),
-('PN002', 1, 2, '2026-05-26 09:30:00', 165000000.00);
+('PN001', 1, 1, '2026-05-25 08:00:00', 2930000.00),
+('PN002', 1, 2, '2026-05-26 09:30:00', 2030000.00);
 
 -- Chi tiết phiếu nhập
 INSERT INTO import_receipt_details (receipt_id, product_id, quantity, price, total_price) VALUES
-(1, 1, 15, 26000000.00, 390000000.00), -- Nhập 15 iPhone 15 Pro Max
-(2, 3, 5, 18500000.00, 92500000.00),   -- Nhập 5 iPad Pro
-(2, 4, 3, 21000000.00, 63000000.00),   -- Nhập 3 MacBook Air
-(2, 5, 5, 1800000.00, 9000000.00);     -- Nhập 5 Chuột Logitech
+(1, 1, 150, 3800.00, 570000.00),
+(1, 2, 20, 112000.00, 2240000.00),
+(1, 3, 80, 8000.00, 640000.00),
+(2, 7, 30, 44000.00, 132000.00);

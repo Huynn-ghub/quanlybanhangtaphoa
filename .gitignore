@@ -42,6 +42,8 @@ nbdist/
 # Sensitive configuration (credentials)
 # ========================
 src/main/resources/db.properties
+vietqr.properties
+*.pdf
 
 # ========================
 # OS files

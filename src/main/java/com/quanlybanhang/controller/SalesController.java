@@ -9,6 +9,7 @@ import com.quanlybanhang.model.OrderDetail;
 import com.quanlybanhang.model.Product;
 import com.quanlybanhang.model.User;
 import com.quanlybanhang.view.SalesPanel;
+import com.quanlybanhang.view.VietQRDialog;
 import com.quanlybanhang.util.InvoicePrinter;
 
 import javax.swing.*;
@@ -106,6 +107,7 @@ public class SalesController {
         });
 
         view.addPayListener(e -> processPayment());
+        view.addShowQRListener(e -> showVietQRPreview());
 
         view.addCancelInvoiceListener(e -> {
             int confirm = JOptionPane.showConfirmDialog(view, "Bạn chắc chắn muốn hủy giỏ hàng và hóa đơn hiện tại?",
@@ -235,9 +237,33 @@ public class SalesController {
         view.setFinalAmount(finalAmount);
     }
 
+    private void showVietQRPreview() {
+        if (view.getCartRowCount() == 0) {
+            JOptionPane.showMessageDialog(view, "Giỏ hàng hiện tại đang trống!");
+            return;
+        }
+        double discount = view.getDiscountValue();
+        double finalAmount = currentTotal - discount;
+        if (finalAmount <= 0) {
+            JOptionPane.showMessageDialog(view, "Số tiền thanh toán phải lớn hơn 0 đ!");
+            return;
+        }
+        VietQRDialog dialog = new VietQRDialog(SwingUtilities.getWindowAncestor(view), view.getInvoiceCode(), finalAmount);
+        dialog.setVisible(true);
+        if (dialog.isConfirmed()) {
+            executeOrderCreation();
+        }
+    }
+
     private void processPayment() {
         if (view.getCartRowCount() == 0) {
             JOptionPane.showMessageDialog(view, "Giỏ hàng hiện tại đang trống!");
+            return;
+        }
+
+        String method = view.getPaymentMethod();
+        if ("TRANSFER".equalsIgnoreCase(method)) {
+            showVietQRPreview();
             return;
         }
 
@@ -246,6 +272,10 @@ public class SalesController {
         if (confirm != JOptionPane.YES_OPTION)
             return;
 
+        executeOrderCreation();
+    }
+
+    private void executeOrderCreation() {
         Order order = new Order();
         order.setCode(view.getInvoiceCode());
         order.setUserId(currentUser.getId());

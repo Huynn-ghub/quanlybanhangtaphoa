@@ -1,0 +1,5 @@
+# Cấu hình Ngân hàng VietQR mẫu (Copy file này thành vietqr.properties ở thư mục gốc để thay đổi)
+vietqr.bankId=MB
+vietqr.accountNo=0383123456
+vietqr.accountName=TAP HOA ANH TUAN
+vietqr.template=compact2
